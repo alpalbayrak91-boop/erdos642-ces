@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, please cite it using the metadata below."
+title: "The Chen-Erdős-Staton bound for Erdős Problem 642 in Lean 4"
+type: software
+authors:
+  - family-names: Albayrak
+    given-names: Alp
+    orcid: "https://orcid.org/0009-0008-9737-4477"
+    affiliation: "Independent researcher, Istanbul, Türkiye"
+version: "1.1.0"
+date-released: "2026-11-26"
+license: Apache-2.0
+repository-code: "https://github.com/alpalbayrak91-boop/erdos642-ces"
+url: "https://github.com/alpalbayrak91-boop/erdos642-ces"
+keywords:
+  - lean4
+  - formal-verification
+  - erdos-problems
+  - extremal-graph-theory
+  - combinatorics
+  - mathlib
+abstract: >-
+  Machine-checked Lean 4 formalization of the known Chen-Erdős-Staton upper bound
+  f(n) = O(n^(3/2)) (in the explicit form f(n) <= 2 (floor(sqrt(n)) + 1) n) for
+  graphs on n vertices in which every cycle has more vertices than chords (Erdős
+  Problem 642), aligned with google-deepmind/formal-conjectures.
+references:
+  - type: article
+    title: "Proof of a conjecture of Bollobás on nested cycles"
+    authors:
+      - family-names: Chen
+        given-names: Guantao
+      - family-names: Erdős
+        given-names: Paul
+      - family-names: Staton
+        given-names: William
+    journal: "Journal of Combinatorial Theory, Series B"
+    volume: 66
+    year: 1996
+    start: 38
+    end: 43
+  - type: software
+    title: "google-deepmind/formal-conjectures: FormalConjectures/ErdosProblems/642.lean"
+    authors:
+      - name: "google-deepmind/formal-conjectures contributors"
+    url: "https://github.com/google-deepmind/formal-conjectures"
