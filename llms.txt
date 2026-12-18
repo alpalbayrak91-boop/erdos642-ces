@@ -1,0 +1,49 @@
+# The Chen-Erdos-Staton bound for Erdos Problem 642 in Lean 4
+
+> Complete, sorry-free Lean 4 (`v4.37.0-rc1`, Mathlib) formalization by Alp Albayrak proving the explicit bound `f(n) <= 2 * (floor(sqrt(n)) + 1) * n` (`Erdos642.maxEdges n <= 2 * (Nat.sqrt n + 1) * n`) and the Chen-Erdos-Staton (1996) asymptotic upper bound `f(n) = O(n^(3/2))` for `n`-vertex simple graphs in which every cycle has strictly more vertices than chords.
+
+## Overview
+
+- **Repository**: [alpalbayrak91-boop/erdos642-ces](https://github.com/alpalbayrak91-boop/erdos642-ces) (`main`)
+- **Author**: Alp Albayrak (ORCID: [https://orcid.org/0009-0008-9737-4477](https://orcid.org/0009-0008-9737-4477))
+- **License**: `Apache-2.0`
+- **Toolchain**: Lean `v4.37.0-rc1` with Mathlib pinned in `lake-manifest.json`
+- **Kernel & Registry Metadata**: Palomar `formalization.yaml` schema `v0.4` (`enable_nanoda: true`), submission endpoint [https://submit.palomar-registry.org/](https://submit.palomar-registry.org/)
+- **Mathematical Scope**: Let `f(n)` (`Erdos642.maxEdges n`) denote the maximum number of edges in an `n`-vertex simple graph where every cycle has strictly more vertices than diagonals (chords). Using minimum-degree subgraph pruning and a longest-path rotation argument, this formalization establishes `f(n) <= 2 * (floor(sqrt(n)) + 1) * n` and `f(n) = O(n^(3/2))` with zero `sorry` placeholders and only the standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). The full Erdos Problem 642 question of Hamburger and Szegedy asking whether `f(n) = O(n)` remains open and is not claimed here.
+
+## Verified Theorems
+
+- `Erdos642.maxEdges`: Extremal edge-count function `f(n)` over `n`-vertex simple graphs satisfying the cycle-chord inequality.
+- `Erdos642.maxEdges_le_two_mul_sqrt_succ_mul`: Explicit non-asymptotic upper bound `Erdos642.maxEdges n <= 2 * (Nat.sqrt n + 1) * n`, equivalent in integer arithmetic to `f(n) <= 2 * (floor(sqrt(n)) + 1) * n`.
+- `Erdos642.erdos_642.variants.upper_bound_n_pow_three_halves`: Asymptotic Chen-Erdos-Staton (1996) upper bound `f(n) = O(n^(3/2))` expressed via `=O[Filter.atTop]`, matching the target signature in `FormalConjectures/ErdosProblems/642.lean` (`formal-conjectures` commit `ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8`).
+- **Axiom Footprint**: Verified clean of `sorryAx`; depends exclusively on `propext`, `Classical.choice`, and `Quot.sound`.
+
+## Repository Layout
+
+- [Challenge.lean](https://github.com/alpalbayrak91-boop/erdos642-ces/blob/main/Challenge.lean): Audit target definitions and `sorry`-stubbed theorem statements aligned verbatim with `FormalConjectures/ErdosProblems/642.lean` at `formal-conjectures` commit `ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8`.
+- [Solution.lean](https://github.com/alpalbayrak91-boop/erdos642-ces/blob/main/Solution.lean): Top-level entry point exporting the complete proofs of `Erdos642.maxEdges_le_two_mul_sqrt_succ_mul` and `Erdos642.erdos_642.variants.upper_bound_n_pow_three_halves`.
+- [Erdos642CES/LongestPath.lean](https://github.com/alpalbayrak91-boop/erdos642-ces/blob/main/Erdos642CES/LongestPath.lean): Core combinatorial engine proving minimum-degree subgraph extraction and the longest-path rotation chord-counting bound.
+- [Erdos642CES/Main.lean](https://github.com/alpalbayrak91-boop/erdos642-ces/blob/main/Erdos642CES/Main.lean): Derivation of the explicit `2 * (Nat.sqrt n + 1) * n` upper bound on `Erdos642.maxEdges n` and the `Filter.atTop` asymptotic `=O` reduction to `O(n^(3/2))`.
+- [comparator.json](https://github.com/alpalbayrak91-boop/erdos642-ces/blob/main/comparator.json): Configuration for `lake comparator` and independent `nanoda` kernel checking of `Solution.lean` against `Challenge.lean`.
+- [formalization.yaml](https://github.com/alpalbayrak91-boop/erdos642-ces/blob/main/formalization.yaml): Palomar Registry `v0.4` metadata manifest with `enable_nanoda: true`.
+- [CITATION.cff](https://github.com/alpalbayrak91-boop/erdos642-ces/blob/main/CITATION.cff): Machine-readable citation metadata (`v1.1.0`) attributing sole authorship to Alp Albayrak.
+- [lake-manifest.json](https://github.com/alpalbayrak91-boop/erdos642-ces/blob/main/lake-manifest.json): Reproducible dependency lockfile pinning Mathlib for Lean `v4.37.0-rc1`.
+
+## Verification & Reproducibility
+
+Run the full source, build, comparator, `nanoda` kernel, and Palomar schema checks from the repository root in order:
+
+```bash
+python3 scripts/check-lean-sources.py
+lake exe cache get
+lake build
+./scripts/verify-comparator.sh
+ruby scripts/validate-formalization.rb
+```
+
+## Citation & References
+
+- **Formalization Citation**: Alp Albayrak (2026), *The Chen-Erdos-Staton bound for Erdos Problem 642 in Lean 4*, `v1.1.0` (`CITATION.cff`), Apache-2.0 License, ORCID: [https://orcid.org/0009-0008-9737-4477](https://orcid.org/0009-0008-9737-4477).
+- **Primary Paper**: Guantao Chen, Paul Erdos, and William Staton, "Proof of a conjecture of Bollobas on nested cycles," *Journal of Combinatorial Theory, Series B*, 66(1):38-43, 1996.
+- **Upstream Benchmark**: `FormalConjectures/ErdosProblems/642.lean` at `formal-conjectures` commit `ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8` (Erdos Problem 642, originally posed by Hamburger and Szegedy).
+- **Palomar Registry**: Submit or verify formalization metadata via [https://submit.palomar-registry.org/](https://submit.palomar-registry.org/).
