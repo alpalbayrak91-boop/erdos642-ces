@@ -2,7 +2,7 @@
 
 Let $f(n)$ be the maximal number of edges of a graph on $n$ vertices in which every cycle has
 more vertices than chords. [Erdős Problem 642](https://www.erdosproblems.com/642) (Hamburger and
-Szegedy) asks whether $f(n) \ll n$. That question is open.
+Szegedy) asked whether $f(n) \ll n$. The problem was open when this formalization was written in November 2026, and was disproved in December 2026 by Xiaolin Wang ([arXiv:2612.28629](https://arxiv.org/abs/2612.28629)), who proved $f(n) = \Theta(n \mathcal{A}(n) / \log \mathcal{A}(n))$, where $\mathcal{A}(n)$ is the inverse Ackermann function.
 
 This repository contains a machine-checked proof of the bound attributed to Chen, Erdős and Staton,
 
@@ -59,3 +59,4 @@ Palomar submissions go through <https://submit.palomar-registry.org/>.
   J. Combin. Theory Ser. B 66 (1996), 38–43.
 - N. Draganić, A. Methuku, D. Munhá Correia, B. Sudakov, *Cycles with many chords*,
   Random Structures Algorithms 64 (2024), 3–16.
+- X. Wang, *Cycles with many chords: an inverse Ackermann bound* (2026), [arXiv:2612.28629](https://arxiv.org/abs/2612.28629).
